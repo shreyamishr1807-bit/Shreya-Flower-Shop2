@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daisy Daze</title>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function() {
+            emailjs.init('G5a8cU1piw8CgJxmo'); // Your public key
+        })();
+    </script>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fcfcfc 0%, #f8f9fa 100%);
+            min-height: 100vh;
+        }
+
+        /* Hide all page content by default except for the home page */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #home {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation Enhancements */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #d12e84;
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: linear-gradient(90deg, #f43f5e, #ec4899);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 60vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
+        }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Image Hover Effects */
+        .image-hover {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .image-hover img {
+            transition: transform 0.3s ease;
+        }
+
+        .image-hover:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Button Enhancements */
+        .btn-primary {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.4);
+        }
+
+        /* Form Enhancements */
+        .form-input {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        }
+
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.1);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Gallery Grid Enhancements */
+        .gallery-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(244, 63, 94, 0.8), rgba(236, 72, 153, 0.8));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Header Enhancement */
+        header {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Footer Enhancement */
+        footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #f43f5e, #ec4899);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #dc2626, #be185d);
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .hero-section {
+                background-attachment: scroll;
+                height: 50vh;
+            }
+
+            .card-hover:hover {
+                transform: none;
+            }
+        }
+
+        /* Loading States */
+        .loading {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #f43f5e;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto p-4 flex flex-col md:flex-row justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-rose-500 mb-2 md:mb-0">Daisy Daze</a>
+            <ul class="flex flex-wrap justify-center space-x-4 md:space-x-8 text-lg">
+                <li><a href="#home" onclick="showPage('home')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Home</a></li>
+                <li><a href="#about" onclick="showPage('about')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">About Us</a>
+                </li>
+                <li><a href="#products" onclick="showPage('products')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Products</a>
+                </li>
+                <li><a href="#gallery" onclick="showPage('gallery')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Gallery</a>
+                </li>
+                <li><a href="#services" onclick="showPage('services')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Services</a>
+                </li>
+                <li><a href="#blog" onclick="showPage('blog')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Blog</a></li>
+                <li><a href="#faq" onclick="showPage('faq')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">FAQ</a></li>
+                <li><a href="#contact" onclick="showPage('contact')"
+                        class="nav-link text-gray-600 hover:text-rose-500 transition-colors duration-300">Contact</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 md:p-8 mt-8">
+
+        <!-- Home Page Content -->
+        <section id="home" class="page-content space-y-12">
+            <div class="hero-section flex items-center justify-center text-white text-center rounded-xl shadow-lg">
+                <div class="bg-black bg-opacity-40 p-8 md:p-16 rounded-xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to Daisy Daze</h1>
+                    <p class="text-xl md:text-2xl font-light">happy vibes.</p>
+                </div>
+            </div>
+            <div class="bg-rose-50 p-8 rounded-xl shadow-md text-center">
+                <h2 class="text-3xl font-semibold text-rose-700 mb-4">Discover the perfect bouquet for any moment.</h2>
+                <p class="text-lg text-gray-700">From elegant roses to vibrant tulips, we hand-craft every arrangement
+                    with passion and care.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white rounded-xl shadow-md text-center card-hover">
+                    <h3 class="text-xl font-semibold mb-2 gradient-text">Freshness Guaranteed</h3>
+                    <p class="text-gray-600">We source our flowers daily to ensure the highest quality and longevity.
+                    </p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-md text-center card-hover float-animation">
+                    <h3 class="text-xl font-semibold mb-2 gradient-text">Artisan Arrangements</h3>
+                    <p class="text-gray-600">Our skilled florists create unique and beautiful designs for every order.
+                    </p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-md text-center card-hover">
+                    <h3 class="text-xl font-semibold mb-2 gradient-text">Local Delivery</h3>
+                    <p class="text-gray-600">Enjoy fast and reliable delivery service right to your doorstep.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Page Content -->
+        <section id="about" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Our Story</h1>
+            <div class="flex flex-col md:flex-row items-center gap-8 bg-white p-8 rounded-xl shadow-md card-hover">
+                <div class="image-hover rounded-xl overflow-hidden w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="A florist arranging flowers" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <p class="text-lg text-gray-700 mb-4">
+                        Daisy Daze,a place of love,softness where people didn't just walk into our shop to buy flower -
+                        they came to feel.To celebrate.To cry.To remember.
+                        Shreya a passionate florist with a dream to share the joy of flowers with the community.
+                        What started as a small shop has grown into a beloved local institution, known for its beautiful
+                        arrangements and personalized service.
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        We believe that flowers have the power to convey emotion, celebrate milestones, and brighten
+                        even the darkest of days.
+                        Our commitment is to provide not just flowers, but memorable experiences.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page Content -->
+        <section id="products" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Our Products</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover image-hover">
+                    <img src="images/pink roses.jpg"
+                        alt="Rose Bouquet" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-rose-700 mb-2">Classic Rose Bouquet</h3>
+                        <p class="text-gray-600 mb-4">A timeless arrangement of fresh, vibrant roses, perfect for
+                            expressing love and gratitude.</p>
+                        <span class="text-lg font-bold gradient-text">Rs300</span>
+                    </div>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover image-hover">
+                    <img src="images/tulips.jpg"
+                        alt="Tulip Arrangement" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-rose-700 mb-2">Spring Tulip Basket</h3>
+                        <p class="text-gray-600 mb-4">A cheerful collection of colorful tulips in a rustic basket, ideal
+                            for spring celebrations.</p>
+                        <span class="text-lg font-bold gradient-text">Rs500</span>
+                    </div>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover image-hover">
+                    <img src="images/bouquet.jpg"
+                        alt="Mixed Flower Arrangement" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold text-rose-700 mb-2">Elegant Mixed Bouquet</h3>
+                        <p class="text-gray-600 mb-4">A stunning mix of seasonal flowers, carefully arranged to create a
+                            breathtaking display.</p>
+                        <span class="text-lg font-bold gradient-text">Rs750</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page Content -->
+        <section id="gallery" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Our Gallery</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images/red rose.jpg"
+                        alt="Flower Bouquet 1" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images\sweet pink and roses.jpg"
+                        alt="Wedding Flowers" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images\tulipp.jpg"
+                        alt="Table Centerpiece" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images/vase.jpg"
+                        alt="Floral Wreath" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images\black red.jpg"
+                        alt="Flower Gift Basket" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-xl shadow-md overflow-hidden">
+                    <img src="images\tulips.jpg"
+                        alt="Corporate Flowers" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Page Content -->
+        <section id="services" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Our Services</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h2 class="text-2xl font-semibold text-rose-700 mb-2">Wedding Floral Design</h2>
+                    <p class="text-gray-600 mb-4">Let us create the perfect floral decor for your special day. From
+                        bouquets to centerpieces, we'll make your wedding unforgettable.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h2 class="text-2xl font-semibold text-rose-700 mb-2">Corporate Events & Parties</h2>
+                    <p class="text-gray-600 mb-4">We provide professional floral arrangements for corporate events,
+                        galas, and private parties.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h2 class="text-2xl font-semibold text-rose-700 mb-2">Daily & Weekly Subscriptions</h2>
+                    <p class="text-gray-600 mb-4">Keep your home or office beautiful with fresh flower deliveries on a
+                        regular basis.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h2 class="text-2xl font-semibold text-rose-700 mb-2">Funeral & Sympathy Flowers</h2>
+                    <p class="text-gray-600 mb-4">Thoughtfully designed arrangements to provide comfort and honor the
+                        memory of a loved one.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Page Content -->
+        <section id="blog" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">From Our Blog</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="bg-white p-6 rounded-xl shadow-md card-hover image-hover">
+                    <img src="images\black red.jpg"
+                        alt="Red roses meaning blog post" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">The Meaning Behind Roses</h3>
+                    <p class="text-gray-600 text-sm">Roses are more than just a pretty flower; each color holds a
+                        special meaning. Read more to learn what your favorite rose color says.</p>
+                </article>
+                <!-- Blog Post 2 -->
+                <article class="bg-white p-6 rounded-xl shadow-md card-hover image-hover">
+                    <img src="images\seasonal blossom.jpg"
+                        alt="How to care for cut flowers blog post" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">How to Care for Your Cut Flowers</h3>
+                    <p class="text-gray-600 text-sm">Keep your bouquets looking fresh for longer with our simple tips on
+                        trimming, watering, and placement. </p>
+                </article>
+                <!-- Blog Post 3 -->
+                <article class="bg-white p-6 rounded-xl shadow-md card-hover image-hover">
+                    <img src="images\cut flower.jpg"
+                        alt="Seasonal blooms blog post" class="rounded-xl mb-4 w-full">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">Seasonal Blooms for Every Occasion</h3>
+                    <p class="text-gray-600 text-sm">Discover which flowers are in season and the best arrangements for
+                        spring, summer, autumn, and winter events.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Page Content -->
+        <section id="faq" class="page-content space-y-6">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Frequently Asked Questions</h1>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">Do you offer same-day delivery?</h3>
+                    <p class="text-gray-600">Yes, we offer same-day delivery for all orders placed before 2 PM. Please
+                        check our delivery policy for more details.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">Can I create a custom bouquet?</h3>
+                    <p class="text-gray-600">Absolutely! Our florists are happy to work with you to design a unique and
+                        personalized arrangement. Contact us to discuss your vision.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                    <h3 class="text-xl font-semibold text-rose-700 mb-2">Where do you source your flowers from?</h3>
+                    <p class="text-gray-600">We partner with local farms and trusted international growers to ensure the
+                        freshest and highest quality blooms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page Content -->
+        <section id="contact" class="page-content space-y-8">
+            <h1 class="text-4xl font-bold text-center text-rose-500">Contact Us</h1>
+            <div class="bg-white p-8 rounded-xl shadow-md max-w-2xl mx-auto card-hover">
+                <form class="space-y-4" onsubmit="sendEmail(event)">
+                    <div>
+                        <label for="name" class="block text-lg font-medium text-gray-700">Name</label>
+                        <input type="text" id="name" name="name"
+                            class="form-input mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-rose-500 focus:border-rose-500"
+                            required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-lg font-medium text-gray-700">Email</label>
+                        <input type="email" id="email" name="email"
+                            class="form-input mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-rose-500 focus:border-rose-500"
+                            required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-lg font-medium text-gray-700">Phone (Optional)</label>
+                        <input type="tel" id="phone" name="phone"
+                            class="form-input mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-rose-500 focus:border-rose-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-lg font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4"
+                            class="form-input mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-rose-500 focus:border-rose-500"
+                            required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit"
+                            class="btn-primary w-full text-white font-bold py-3 px-6 rounded-xl transition-colors duration-300 shadow-md">Send
+                            Message</button>
+                    </div>
+                </form>
+
+                <!-- Alternative: Direct Email Button -->
+                <div class="mt-6 p-4 bg-rose-50 rounded-lg">
+                    <p class="text-sm text-gray-600 mb-3">Having trouble? Click below to send email directly:</p>
+                    <a href="mailto:shreyamishr1807@gmail.com?subject=Contact from Daisy Daze Website&body=Hi Shreya,%0D%0A%0D%0AName: [Your Name]%0D%0APhone: [Your Phone]%0D%0A%0D%0AMessage:%0D%0A[Your Message]%0D%0A%0D%0AFrom: Daisy Daze Contact Form"
+                        class="inline-block bg-rose-500 text-white px-4 py-2 rounded-lg hover:bg-rose-600 transition-colors">
+                        📧 Send Email Directly
+                    </a>
+                </div>
+
+                <!-- Alternative Contact Methods -->
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Other Ways to Reach Us</h3>
+                    <div class="space-y-2 text-gray-600">
+                        <p><strong>Email:</strong> <a href="mailto:shreyamishr1807@gmail.com"
+                                class="text-rose-500 hover:text-rose-600">shreyamishr1807@gmail.com</a></p>
+                        <p><strong>Phone:</strong> <a href="tel:+1234567890"
+                                class="text-rose-500 hover:text-rose-600">+91 12345 67890</a></p>
+                        <p><strong>Address:</strong> 123 Flower Street, Garden City, State 12345</p>
+                        <p><strong>Hours:</strong> Mon-Sat 9AM-7PM, Sun 10AM-5PM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 mt-12 p-8 text-center text-gray-600">
+        <p>&copy; 2025 Daisy Daze. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /**
+         * @param {string} pageId The ID of the page section to display.
+         */
+        function showPage(pageId) {
+            // Hide all page content sections
+            document.querySelectorAll('.page-content').forEach(section => {
+                section.style.display = 'none';
+            });
+            // Show the selected page content section
+            const pageToShow = document.getElementById(pageId);
+            if (pageToShow) {
+                pageToShow.style.display = 'block';
+            }
+
+            // Update active link styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`a[href="#${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Scroll to top of the page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Send email with form data using EmailJS
+         * @param {Event} event The form submission event
+         */
+        function sendEmail(event) {
+            event.preventDefault();
+
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value || 'Not provided';
+            const message = document.getElementById('message').value;
+
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.innerHTML = '<div class="loading"></div> Sending...';
+            submitBtn.disabled = true;
+
+            // Send email via EmailJS
+            emailjs.send('service_azpq4iv', 'template_7lfs61v', { // REPLACE WITH YOUR TEMPLATE ID
+                from_name: name,
+                from_email: email,
+                phone: phone,
+                message: message
+            })
+            .then(function(response) {
+                alert('Thank you! Your message has been sent successfully.');
+                // Clear the form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('message').value = '';
+            }, function(error) {
+                alert('Oops! Something went wrong. Please try again later or email us directly at shreyamishr1807@gmail.com');
+                console.error('EmailJS Error:', error);
+            })
+            .finally(function() {
+                // Reset button state
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Initially set the 'Home' link as active
+        window.onload = () => {
+            showPage('home');
+        };
+    </script>
+</body>
+</html>
